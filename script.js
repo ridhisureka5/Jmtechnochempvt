@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const text = encodeURIComponent(lines.join('\n'));
 
       if (feedback) {
-        feedback.textContent = 'Opening WhatsApp chat with Raghav Aggarwal (+91 9213231797)...';
+        feedback.textContent = 'Opening WhatsApp chat with JM Technochem (+91 9213231797)...';
       }
       window.open(`https://wa.me/919213231797?text=${text}`, '_blank', 'noopener,noreferrer');
     });
