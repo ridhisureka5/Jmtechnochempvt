@@ -320,17 +320,117 @@ img {
 /* Hero Realistic Photo Frame */
 .hero-photo-frame {
   position: relative;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(200, 150, 36, 0.28);
-  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(200, 150, 36, 0.38);
+  box-shadow: 0 22px 48px rgba(14, 23, 38, 0.14);
   background: #ffffff;
+}
+
+.hero-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #f3f4f6;
+}
+
+.hero-photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 23, 38, 0.16) 0%,
+    rgba(14, 23, 38, 0) 28%,
+    rgba(14, 23, 38, 0) 64%,
+    rgba(14, 23, 38, 0.72) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-photo {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
+  object-position: center 45%;
+  transition: transform 0.6s ease;
+}
+
+.hero-photo-frame:hover .hero-photo {
+  transform: scale(1.03);
+}
+
+.photo-brand-crest {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(14, 23, 38, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 194, 82, 0.48);
+  box-shadow: 0 8px 20px rgba(14, 23, 38, 0.22);
+}
+
+.crest-icon {
+  width: 34px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.crest-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.crest-text strong {
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.crest-text span {
+  color: var(--gold-light);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-top: 2px;
+}
+
+.photo-cover-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.2rem;
+  border-top: 1px solid rgba(232, 194, 82, 0.35);
+}
+
+.cover-series {
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.cover-tag {
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .hero-photo-caption {
@@ -691,44 +791,193 @@ img {
 
 .showcase-media {
   position: relative;
-  background: #f3f4f6;
+  background: radial-gradient(circle at 50% 45%, #fafbfc 0%, #eceff4 100%);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
+  border-bottom: 2px solid rgba(200, 150, 36, 0.28);
+}
+
+.showcase-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 23, 38, 0.08) 0%,
+    rgba(14, 23, 38, 0) 26%,
+    rgba(14, 23, 38, 0) 68%,
+    rgba(14, 23, 38, 0.82) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 .showcase-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 45%;
   transition: transform 0.5s ease;
 }
 
-.showcase-media-contain {
-  background: #f4f6f9;
+.showcase-media-cylindrical img {
+  object-position: center 42%;
 }
 
-.showcase-media-contain img {
+.showcase-media-prismatic img {
+  object-position: center 48%;
+}
+
+.showcase-media-pack {
+  background: radial-gradient(circle at 50% 45%, #f5f7fa 0%, #e6eaf0 75%, #dce2ea 100%);
+}
+
+.showcase-media-pack img {
+  width: 100%;
+  height: 94%;
   object-fit: contain;
-  padding: 0.75rem;
+  object-position: center 38%;
+  margin: 0 auto;
+  -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 18%, #000 82%, transparent 96%);
+  mask-image: linear-gradient(to right, transparent 4%, #000 18%, #000 82%, transparent 96%);
 }
 
 .showcase-card:hover .showcase-media img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
-.media-badge {
+.card-brand-stamp {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   background: rgba(14, 23, 38, 0.88);
-  backdrop-filter: blur(6px);
-  color: var(--gold-light);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 0.35rem 0.78rem;
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 0.36rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid rgba(232, 194, 82, 0.35);
+  border: 1px solid rgba(232, 194, 82, 0.5);
+  box-shadow: 0 6px 16px rgba(14, 23, 38, 0.22);
+}
+
+.stamp-icon {
+  width: 24px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Perspective/surface JM Technochem branding on the cells & pack */
+.cell-brand-engraving {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  text-align: center;
+  user-select: none;
+}
+
+.engraving-cylindrical {
+  left: 50%;
+  top: 31%;
+  transform: translate(-50%, -50%);
+  padding: 0.22rem 0.65rem;
+  border-radius: 4px;
+  background: rgba(14, 23, 38, 0.76);
+  border: 1px solid rgba(232, 194, 82, 0.65);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.engraving-cylindrical span {
+  display: block;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f6dc88;
+  white-space: nowrap;
+}
+
+.engraving-prismatic {
+  left: 44.5%;
+  top: 56%;
+  transform: translate(-50%, -50%) skewY(23deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0.35rem 0.75rem;
+  border-top: 1px solid rgba(232, 194, 82, 0.65);
+  border-bottom: 1px solid rgba(232, 194, 82, 0.4);
+  background: rgba(14, 23, 38, 0.22);
+}
+
+.engraving-prismatic strong {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 3px rgba(14, 23, 38, 0.55);
+  white-space: nowrap;
+}
+
+.engraving-prismatic span {
+  font-size: 0.45rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #f4d373;
+  white-space: nowrap;
+}
+
+.engraving-pack {
+  left: 61%;
+  top: 41%;
+  transform: translate(-50%, -50%) skewY(-3deg);
+  padding: 0.18rem 0.5rem;
+  border-bottom: 1.5px solid rgba(232, 194, 82, 0.75);
+}
+
+.engraving-pack span {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #f5d87e;
+  white-space: nowrap;
+}
+
+.media-cover-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.72rem 1rem;
+  border-top: 1px solid rgba(232, 194, 82, 0.35);
+}
+
+.media-cover-bar span {
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.media-cover-bar strong {
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 .showcase-body {
